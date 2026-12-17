@@ -17,14 +17,15 @@ affected.
 ## Quick start
 
 ```bash
-go install github.com/safebyte-sbc/mariadb-rpad-oob-ghsa-5f8v-c933-4pq5@latest
-# or: git clone ... && go build -o mariadb-rpad-check .
+git clone https://github.com/safebyte-sbc/mariadb-rpad-oob-ghsa-5f8v-c933-4pq5
+cd mariadb-rpad-oob-ghsa-5f8v-c933-4pq5 && CGO_ENABLED=0 go build -o mariadb-rpad-check .
+# (go install ...@latest also works; the binary is then named after the repository)
 
 # Conclusive: any account works, USAGE privilege is enough
-MARIADB_PWD='secret' mariadb-rpad-check check -t db.example.internal -u app_ro
+MARIADB_PWD='secret' ./mariadb-rpad-check check -t db.example.internal -u app_ro
 
 # No credentials: version from the server greeting (cannot see distro backports)
-mariadb-rpad-check banner -t db.example.internal
+./mariadb-rpad-check banner -t db.example.internal
 ```
 
 Exit codes: `0` vulnerable / likely affected, `2` not vulnerable, `1` error or
