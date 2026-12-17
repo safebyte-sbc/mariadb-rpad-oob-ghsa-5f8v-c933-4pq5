@@ -63,6 +63,16 @@ Because it tests behaviour, not the version string, `check` gives the right
 answer on distribution packages that backport the fix under an old upstream
 version.
 
+## Detection in Atlas Scanner
+
+The same safe probe and control are built into
+[Atlas Scanner](https://www.safebyte.io/en/atlas/), SafeByte's on-premises
+vulnerability scanner, from the next release (1.2.16). When the scan obtains a
+working MariaDB login (default, weak or listed credentials), Atlas runs the
+test on that session. It reports a confirmed finding on vulnerable servers and
+a conclusive clean result on patched ones, including distribution packages
+with backported fixes.
+
 ## Responsible use
 
 This tool is published for defenders and authorised testers. Use it to confirm
