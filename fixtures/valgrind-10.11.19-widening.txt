@@ -1,0 +1,42 @@
+==1== Thread 12:
+==1== Invalid write of size 1
+==1==    at 0x4852A13: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==1==    by 0xC0EFD1: Item_func_rpad::val_str(String*) (in /usr/sbin/mariadbd)
+==1==    by 0xBCF096: Item_func_octet_length::val_int() (in /usr/sbin/mariadbd)
+==1==    by 0x77990C: ??? (in /usr/sbin/mariadbd)
+==1==    by 0x7D3E1D: Protocol::send_result_set_row(List<Item>*) (in /usr/sbin/mariadbd)
+==1==    by 0x85CA46: select_send::send_data(List<Item>&) (in /usr/sbin/mariadbd)
+==1==    by 0x9044C2: JOIN::exec_inner() (in /usr/sbin/mariadbd)
+==1==    by 0x904A1F: JOIN::exec() (in /usr/sbin/mariadbd)
+==1==    by 0x90F653: mysql_select(THD*, TABLE_LIST*, List<Item>&, Item*, unsigned int, st_order*, st_order*, Item*, st_order*, unsigned long long, select_result*, st_select_lex_unit*, st_select_lex*)
+==1==    by 0x8F877D: handle_select(THD*, LEX*, select_result*, unsigned long long) (in /usr/sbin/mariadbd)
+==1==    by 0x8BF19F: ??? (in /usr/sbin/mariadbd)
+==1==    by 0x8C8814: mysql_execute_command(THD*, bool) (in /usr/sbin/mariadbd)
+==1==  Address 0x15dfde68 is 0 bytes after a block of size 792 alloc'd
+==1==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==1==    by 0xF754F3: my_malloc (in /usr/sbin/mariadbd)
+==1==    by 0xC0F0C4: Item_func_rpad::val_str(String*) (in /usr/sbin/mariadbd)
+==1==    by 0xBCF096: Item_func_octet_length::val_int() (in /usr/sbin/mariadbd)
+==1==    by 0x77990C: ??? (in /usr/sbin/mariadbd)
+==1==    by 0x7D3E1D: Protocol::send_result_set_row(List<Item>*) (in /usr/sbin/mariadbd)
+==1==    by 0x85CA46: select_send::send_data(List<Item>&) (in /usr/sbin/mariadbd)
+==1==    by 0x9044C2: JOIN::exec_inner() (in /usr/sbin/mariadbd)
+==1==    by 0x904A1F: JOIN::exec() (in /usr/sbin/mariadbd)
+==1==    by 0x90F653: mysql_select(THD*, TABLE_LIST*, List<Item>&, Item*, unsigned int, st_order*, st_order*, Item*, st_order*, unsigned long long, select_result*, st_select_lex_unit*, st_select_lex*)
+==1==    by 0x8F877D: handle_select(THD*, LEX*, select_result*, unsigned long long) (in /usr/sbin/mariadbd)
+==1==    by 0x8BF19F: ??? (in /usr/sbin/mariadbd)
+==1== 
+
+valgrind: m_mallocfree.c:303 (get_bszB_as_is): Assertion 'bszB_lo == bszB_hi' failed.
+valgrind: Heap block lo/hi size mismatch: lo = 864, hi = 14636892065890349.
+This is probably caused by your program erroneously writing past the
+end of a heap block and corrupting heap metadata.  If you fix any
+invalid writes reported by Memcheck, this assertion failure will
+probably go away.  Please try that before reporting this as a bug.
+
+
+host stacktrace:
+==1==    at 0x5804284A: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==1==    by 0x58042977: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==1==    by 0x58042B1B: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==1==    by 0x5804C8CF: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)

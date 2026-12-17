@@ -1,0 +1,10 @@
+{
+  "target": "127.0.0.1:3306",
+  "mode": "check (authenticated, safe probe + control)",
+  "version": "10.11.19-MariaDB-ubu2204",
+  "verdict": "vulnerable",
+  "probe_hex": "00617A7A",
+  "control_hex": "006100780078",
+  "detail": "RPAD() used the pad variable with a charset different from the one its buffer was sized for (fix for MDEV-41496 missing). Upgrade to 10.11.20 / 11.4.14 / 11.8.10 / 12.3.4 / 13.1.2 or later.",
+  "advisory": "GHSA-5f8v-c933-4pq5 (MDEV-41496)"
+}
